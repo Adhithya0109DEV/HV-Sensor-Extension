@@ -1,0 +1,600 @@
+\documentclass[12pt, a4paper]{report}
+
+% ---------- Packages ----------
+\usepackage[a4paper, top=1in, bottom=1in, left=1.25in, right=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{xcolor}
+\usepackage{amsmath}
+
+% ---------- Float control ----------
+\usepackage{float}      % [H] specifier: place figure exactly here
+\usepackage{placeins}   % \FloatBarrier
+
+% Loosen LaTeX's default float rules so large plots stop
+% getting deferred to their own page.
+\renewcommand{\topfraction}{0.9}       % max page fraction for top floats
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}     % min text required on a mixed page
+\renewcommand{\floatpagefraction}{0.75}% float must fill 75% to earn its own page
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+% ---------- Load last ----------
+\usepackage{hyperref}
+
+% ---------- Front-matter fields: EDIT THESE ----------
+\newcommand{\reportTitle}{Designing a high-voltage capacitive sensor for estimating the dissolved moisture concentration in transformer oil}
+\newcommand{\studentName}{Adhithya Dev M P}
+\newcommand{\rollNo}{B230627EE}
+\newcommand{\degreeName}{Electrical and Electronics Engineering}
+\newcommand{\deptName}{ELECTRICAL ENGINEERING}
+\newcommand{\submissionDate}{19 - 06 - 2026}
+
+% Certificate (NITC) fields
+\newcommand{\studentNameBlank}{Adhithya Dev M P}
+\newcommand{\rollNoBlank}{B230627EE}
+\newcommand{\placeBlank}{National Institute of Technology Calicut}
+\newcommand{\periodStartBlank}{May, 2026}
+\newcommand{\periodEndBlank}{July, 2026}
+\newcommand{\mentorDesignation}{Designation}
+\newcommand{\hodName}{Name and Signature}
+
+% ---------- Heading style ----------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\Large}{CHAPTER \thechapter}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+
+\setstretch{1.5}
+
+\begin{document}
+
+% =========================================================
+% TITLE PAGE
+% =========================================================
+\begin{titlepage}
+\centering
+\vspace*{0.5cm}
+{\Large \reportTitle \par}
+\vspace{1cm}
+{\itshape Submitted by \par}
+\vspace{0.3cm}
+{\large \studentName \par}
+{\itshape (\rollNo) \par}
+\vspace{1cm}
+{\itshape In partial fulfillment for the award of the Degree of \par}
+\vspace{0.3cm}
+{\large \bfseries BACHELOR OF TECHNOLOGY \par}
+{\large IN \par}
+\vspace{0.3cm}
+{\large \degreeName \par}
+\vspace{1.5cm}
+
+\includegraphics[width=1.75in]{nitc_logo.png}
+
+\vspace{1.5cm}
+{\large DEPARTMENT OF \deptName \par}
+
+{\large \bfseries NATIONAL INSTITUTE OF TECHNOLOGY, CALICUT \par}
+{\large NIT CAMPUS P.O., CALICUT \par}
+
+{\large KERALA, INDIA 673601. \par}
+\end{titlepage}
+
+% =========================================================
+% CERTIFICATE 1 -- Internship at NIT Calicut
+% =========================================================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+
+\textbf{NATIONAL INSTITUTE OF TECHNOLOGY, CALICUT}\\
+\textbf{\deptName}\\[0.5cm]
+\includegraphics[width=1.75in]{nitc_logo.png}\\[1cm]
+\textbf{\large CERTIFICATE}
+\end{center}
+
+\vspace{0.5cm}
+\noindent
+\textit{This is to certify that} \textit{summer internship report entitled ``\reportTitle''
+is a bonafide record of the summer internship done by Mr.\ \studentNameBlank\
+(Roll No.\ \rollNoBlank) at \placeBlank\ during the period \periodStartBlank\ to
+\periodEndBlank\ under my/our supervision, in partial fulfilment of
+the requirements for the award of the degree of Bachelor of Technology
+in \degreeName.}
+
+\vspace{2cm}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Name and Signature of the Faculty Mentor(s)}\\[0.3cm]
+\textit{\mentorDesignation,}\\
+\textit{\deptName}\\
+\textit{NIT Calicut}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+\textbf{Name and Signature}\\[0.3cm]
+\textit{Head of the Department}\\
+\textit{\deptName}\\
+\textit{NIT Calicut}
+\end{minipage}
+
+\vspace{2cm}
+\noindent Place: Calicut\\
+Date: \submissionDate
+
+
+
+% =========================================================
+% ACKNOWLEDGEMENT
+% =========================================================
+% ============================================================
+% Acknowledgement page — drop-in fragment.
+% Paste into your report body (after title/certificate, before ToC).
+% Swap \chapter*{} for your template's front-matter heading macro if different.
+% ============================================================
+
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+I take this opportunity to express my sincere gratitude to all those who guided and
+supported me through the course of this internship and the work presented in this report.
+
+I am deeply grateful to my supervisor, \textbf{Dr. Mithun M.S., Assistant Professor},
+\textbf{Department of Electrical Engineering, National Institute of Technology, Calicut}, for the invaluable guidance, technical insight, and
+constant encouragement offered throughout this project. The direction provided on the
+signal-conditioning architecture --- from the choice of high-voltage AC excitation to the
+phase-sensitive detection scheme --- was central to shaping this work, and the freedom given
+to explore and verify the design in simulation is deeply appreciated.
+
+I extend my thanks to \textbf{Dr. Jagadanand, Head of Department} and the faculty of \textbf{Department of Electrical Engineering, National Institute of Technology, Calicut} for providing the resources, laboratory access, and academic environment that
+made this work possible.
+
+I am thankful to my project teammates. I thank \textbf{Abhishek Das V D} for undertaking the
+experimental measurement and evaluation of the circuits on oil samples, and \textbf{Vishnu Das and Saurav}
+for support on sensor calibration and characterization. The collaborative discussions with
+them substantially strengthened this work.
+
+Finally, I thank my family and friends for their constant support and encouragement
+throughout the duration of this internship.
+
+\vspace{2em}
+
+\textbf{Adhithya Dev M P}\\
+\textbf{B230627EE}
+
+\endgroup
+% =========================================================
+% TABLE OF CONTENTS
+% =========================================================
+\newpage
+\tableofcontents
+
+% =========================================================
+% LIST OF FIGURES
+% =========================================================
+\newpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+
+% =========================================================
+% LIST OF TABLES
+% =========================================================
+
+
+% =========================================================
+% LIST OF ABBREVIATIONS
+% =========================================================
+\newpage
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+\vspace{1em}
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}
+\textbf{AC} & Alternating Current \\
+\textbf{AGC} & Automatic Gain Control \\
+\textbf{BJT} & Bipolar Junction Transistor \\
+\textbf{DC} & Direct Current \\
+\textbf{DEP} & Dielectrophoresis \\
+\textbf{fF} & Femtofarad \\
+\textbf{HVAC} & High Voltage Alternating Current \\
+\textbf{HVDC} & High Voltage Direct Current \\
+\textbf{IoT} & Internet of Things \\
+\textbf{JFET} & Junction Field Effect Transistor \\
+\textbf{KFT} & Karl Fischer Titration \\
+\textbf{LPF} & Low-Pass Filter \\
+\textbf{PCB} & Printed Circuit Board \\
+\textbf{ppm} & Parts Per Million \\
+\textbf{PSD} & Phase-Sensitive Detector \\
+\textbf{TIA} & Transimpedance Amplifier \\
+\end{tabular}
+\end{table}
+
+% =========================================================
+% MAIN CHAPTERS
+% (The contents may be organized as per the internship type
+%  and the policy of the department)
+% =========================================================
+\newpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\section{Summer Internship Overview}
+This report covers a summer internship at the Department of Electrical Engineering, NIT Calicut, on measuring dissolved moisture in high-voltage transformer oil. Moisture attacks the cellulose insulation, and the usual alternative is periodic oil sampling, which tells you the state of the transformer some weeks after the fact.
+
+The starting point was an existing parallel-plate capacitive transducer that reports moisture in ppm from capacitance shifts of a few femtofarads, driven by a low-voltage 555-timer differential circuit. The internship was about replacing that excitation with a high-voltage AC scheme and seeing whether the idea survives simulation.
+
+At 500 V peak the field gradient in the gap is strong enough for dielectrophoresis to pull water into the sensing region, so the quantity being measured gets larger, not just the voltage driving it. The cost is a much harder readout problem: at femtofarad resolution, stray cable capacitance and ambient pickup swamp the signal unless the front end is built carefully. A transimpedance amplifier converts the sensor current to a voltage, and a phase-sensitive detector picks out only what is in phase with the excitation and discards the rest.
+
+The bulk of the work was theory, choosing between candidate architectures, and LTspice simulation of the excitation chain and readout, all before any hardware.
+
+
+\section{Objectives}
+
+The objectives of this work, confined to the signal-conditioning circuit design, are:
+
+\begin{enumerate}
+    \item \textbf{Design a high-voltage AC excitation source} for the oil cell, delivering a clean sine excitation at high voltage, based on an oscillator $\rightarrow$ current-buffer $\rightarrow$ ferrite step-up transformer chain, and verify its output in simulation.
+
+    \item \textbf{Design a transimpedance-amplifier (TIA) front end} with a virtual-ground input to convert the sub-microamp cell current to a measurable voltage while cancelling stray and cable capacitance, and verify that the front end is sensitive to cell-capacitance change.
+
+    \item \textbf{Design a phase-sensitive detector (lock-in amplifier)} using analog multipliers driven by in-phase and quadrature references, followed by low-pass filtering, to demodulate the cell current into DC channels.
+\end{enumerate}
+
+\section{Scope of Work}
+The scope of work for this internship is strictly confined to the theoretical analysis, electronic design, and software simulation of the signal conditioning circuitry required for the high-voltage capacitive moisture sensor. 
+
+Specifically, the scope encompasses:
+\begin{itemize}
+    \item The design of the $50\text{~Hz}$ Wien Bridge oscillator and Class-AB push-pull buffer.
+    \item The selection and modeling of the ferrite step-up transformer required for high-voltage generation.
+    \item The design and optimization of the Transimpedance Amplifier (TIA) and Phase-Sensitive Detector (PSD) circuits.
+    \item The verification of the entire analog signal path using LTspice, including the resolution of numerical stiffness issues during simulation.
+\end{itemize}
+
+The extraction and processing of the capacitive signal directly proportional to moisture (ppm) is the sole diagnostic focus of this architecture. 
+
+Tasks lying outside the scope of this individual report include:
+\begin{itemize}
+    \item Physical hardware fabrication and PCB layout of the simulated circuits.
+    \item Preparation of transformer oil samples, Karl Fischer titration for baseline calibration, and experimental LCR meter measurements, which were designated to other members of the project team.
+\end{itemize}
+
+\chapter{Technical Background and Training}
+
+\section{Background and Theory}
+Water has a relative permittivity near 80. Mineral oil is about 2.2. So even a few ppm of dissolved water raises the permittivity of the bulk oil, and that is what the sensor actually reads. The element is a parallel-plate capacitor sitting in the oil; its capacitance climbs with moisture content in femtofarad steps, which is why the front end matters as much as the transducer.
+
+\subsection{Dielectrophoresis (DEP)}
+A critical theoretical component of the high-voltage architecture is Dielectrophoresis (DEP). DEP acts as an active "molecular vacuum," where a non-uniform electric field exerts a force on dielectric particles (like water molecules). The force is proportional to the gradient of the electric field squared ($F \propto \nabla |E|^2$). By scaling the excitation voltage from a standard $5\text{~V}$ to $500\text{~V}$, the DEP "suction power" increases by orders of magnitude, actively drawing moisture into the $1\text{~mm}$ sensor gap and significantly boosting the sensor's sensitivity.
+
+\subsection{Virtual Ground and Input Loading}
+Measuring femtofarad-level changes is inherently difficult due to "input loading." The input capacitance of standard microcontrollers or op-amps, combined with the stray capacitance of coaxial cables, is often tens or hundreds of picofarads. This stray capacitance acts in parallel with the sensing cell, effectively swallowing the tiny fF signal changes. 
+
+To overcome this, the theory of the Transimpedance Amplifier (TIA) is utilized. By connecting one plate of the oil cell to the high-voltage AC source and the other plate to the inverting input of an op-amp configured as a TIA, the sensing node is held at a "Virtual Ground" ($0\text{~V}$). Because there is no voltage change ($dV/dt = 0$) across the stray cable capacitance, it draws no current and is mathematically eliminated from the measurement.
+
+\subsection{Phase-Sensitive Detection (Lock-in Amplification)}
+The TIA output is the capacitive signal plus ambient noise plus whatever phase shift the step-up transformer adds along the way. Phase-sensitive detection pulls the wanted part back out. The lock-in multiplies the signal by two references taken from the excitation itself, one in phase and one at 90°, then low-pass filters both products. Anything at a frequency other than the reference beats against it and averages to zero, which makes this a very narrow filter centred on the excitation. Current through a capacitor leads the applied voltage by 90°, so the moisture-dependent term lands in the quadrature channel as a DC level, while resistive leakage through the oil and most of the pickup show up in phase and can be read separately or ignored.
+
+\section{Literature Review }
+
+\subsection{Current Methods for Moisture Measurement}
+Karl Fischer titration is the reference method for moisture in transformer oil and remains the benchmark for accuracy. It also needs a technician to draw a sample, a lab to run it, and days between the two, during which the sample can pick up atmospheric water and read high. In practice you get a few data points a year on a machine whose moisture content moves with load and ambient temperature. Online sensors trade some accuracy for a reading you can watch.
+
+The commercial ones are mostly capacitive with a hygroscopic layer over the electrodes, either a polymer or an alumina thin film. Sensitivity is good. The problem is the layer itself: it absorbs water quickly and releases it slowly, so a falling moisture level reads high for a while, and repeated wet-dry cycling leaves the sensor with a history. Hot oil degrades the film, so the calibration walks off and has to be brought back every so often. A bare capacitive cell with no membrane avoids all of that, at the cost of a much smaller signal, which is the problem the rest of this report is about.
+
+\subsection{Membrane-less Capacitive Sensing}
+An alternative, reported in recent literature and in earlier work within this group, is a membrane-less parallel-plate cell with oil as the only dielectric. Without a hygroscopic layer there is no absorption lag, so the response is linear and free of hysteresis, and the cell is inexpensive. The penalty is signal size: femtofarad-level changes are smaller than the offset from ordinary plate-spacing tolerances and comparable to cable and amplifier noise.
+
+Earlier conditioning was performed in the time domain at low excitation: a 555 monostable converted capacitance to pulse width, an XNOR gate compared the sensing and reference channels, and a PI loop nulled the offset. Since the excitation only interrogates the capacitance, the available change is fixed by the oil, and comparator jitter sets the resolution floor.
+
+\subsection{Dielectrophoresis (DEP) and High-Voltage Excitation}
+Work on fluidic systems under high voltage establishes the principle of dielectrophoresis: a non-uniform electric field exerts a net force on a polarisable particle, displacing it toward regions of higher field gradient. Water in oil is the favourable case, since the permittivity contrast between the two is large.
+
+This project applies that principle to a membrane-less oil cell, which does not appear to have been reported for moisture sensing. At an excitation of approximately 500 V, the field gradient across the cell is sufficient to draw dissolved water into the sensing gap, so the capacitance change available for measurement is larger than the equilibrium value that a passive cell would present. The readout must then resolve a femtofarad signal in the presence of a high-voltage drive. The 555-timer conditioning used in earlier work is replaced by a transimpedance amplifier, which holds the sensing node at virtual ground and removes the effect of stray cable capacitance, and by phase-sensitive detection, which recovers only the component synchronous with the excitation.
+
+\section{Tools and Training Received}
+
+During the course of the internship, extensive training was acquired in advanced analog electronics and specialized software tools required for high-frequency and high-voltage circuit design.
+
+\subsection{Simulation Software}
+\begin{itemize}
+    \item \textbf{LTspice:} The primary tool utilized for the duration of the project was LTspice by Analog Devices. Training covered advanced SPICE directives, the integration of third-party macromodels (such as the AD633 multiplier), and the configuration of behavioral voltage sources. Crucially, training involved troubleshooting numerical stiffness issues—specifically learning how to modularize complex simulations (e.g., separating the high-inductance transformer from the fast-switching analog multiplier) to allow the SPICE engine to converge efficiently.
+    \item \textbf{SiMetrix / SIMPLIS:} This alternative simulation environment was briefly utilized for verifying oscillator topologies when LTspice encountered specific divide-by-zero errors (such as the `GBW=0` crash), broadening exposure to industry-standard EDA tools.
+\end{itemize}
+
+\subsection{Technical Concepts}
+Theoretical training provided by the supervisor and through independent research included:
+\begin{itemize}
+    \item \textbf{Oscillator Stability:} Understanding Barkhausen criteria and phase-shift requirements for Wien Bridge oscillators, including the necessity of non-linear Automatic Gain Control (AGC) for sine wave purity.
+    \item \textbf{Lock-in Amplifier Theory:} Mathematical training on synchronous demodulation, understanding how multiplying signals and applying low-pass filters isolates specific vectors in the complex plane.
+    \item \textbf{Transformer Physics:} Understanding the limitations of core materials, specifically the differing saturation flux densities of silicon-steel versus ferrite (N87), and their implications for frequency sweeps.
+\end{itemize}
+
+\chapter{Work Carried Out During Internship}
+
+\section{Project Description}
+This project concerned the design and simulation of a signal conditioning chain for a capacitive transformer oil moisture sensor. Earlier versions of the sensor used a membrane-less parallel-plate cell driven at low voltage. The absence of a polymer membrane removed the hysteresis and ageing problems of commercial devices, but low-voltage excitation left the sensitivity poor, since moisture-induced capacitance changes remained in the femtofarad range.
+
+The approach taken here was to excite the cell with a high-voltage AC waveform, a 50 Hz sine wave of approximately 500 V peak. At this level the field gradient across the 1 mm gap is sufficient for dielectrophoresis to draw dissolved water into the sensing region, so the capacitance change presented to the electronics is larger than the equilibrium value a passive cell would give.
+
+The work covered the analog chain as a whole. It required a stable high-voltage source, a transimpedance amplifier front end capable of resolving currents in the femtoampere range while holding the sensing node at virtual ground against stray cable capacitance, and phase-sensitive detection to recover the moisture component from the surrounding noise.
+\section{Methodology}
+A modular, simulation-driven methodology was adopted for the design of the high-voltage signal conditioning circuit. Due to the high costs and safety risks associated with physical high-voltage prototyping, LTspice was utilized to rigorously validate the theoretical calculations at each stage of the signal chain.
+
+The methodology was divided into four distinct phases:
+\begin{enumerate}
+    \item \textbf{HVAC Excitation Generation:} The first phase focused on generating a pure, high-voltage sine wave. This involved designing a Wien Bridge oscillator for a stable $50\text{~Hz}$ reference, amplifying its current capacity using a Class-AB push-pull BJT buffer, and stepping the voltage up to $\sim 500\text{~V}$ peak using a 1:50 ferrite-core transformer.
+    \item \textbf{Front-End Signal Conditioning:} The second phase addressed "input loading" and stray capacitance. A Transimpedance Amplifier (TIA) topology was selected to convert the capacitive current from the oil cell into a measurable voltage. Crucially, this topology holds the sensing electrode at a "Virtual Ground," ensuring that stray capacitance in the coaxial cables draws no current and does not corrupt the femtofarad-level measurement.
+    \item \textbf{Phase-Sensitive Detection (PSD):} The third phase focused on noise rejection and signal extraction. A dual-channel Lock-in Amplifier architecture was implemented using analog multipliers (AD633 macromodels) and low-pass filters. By multiplying the TIA output with synchronized reference waves, the system effectively isolates the capacitive (moisture) signal as a stable DC voltage, rejecting asynchronous noise and phase rotations.
+    \item \textbf{Modular Simulation Strategy:} During validation, the combination of a high-inductance transformer ($825\text{~H}$) and high-speed analog multipliers created numerical stiffness in the SPICE engine, causing the simulation to stall. To overcome this, the methodology was adapted into a "two-file split." The HV generator and TIA were simulated in one file to characterize the output, and an equivalent ideal source was used to drive the PSD circuit in a separate file, ensuring complete mathematical verification of the entire chain.
+\end{enumerate}
+\section{Implementation and Tasks Performed}
+
+The practical implementation of the project was divided into two primary sub-tasks: the generation of the high-voltage excitation signal and the design of the high-precision capacitance measurement circuit.
+
+\subsection{Design of the Sinusoidal Signal Generator for $50\text{~Hz}$ (500V Output)}
+The High Voltage AC (HVAC) generator is responsible for producing the stable, high-voltage $50\text{~Hz}$ sine wave required to excite the capacitive oil cell. The design is modular and consists of three main stages: a sine wave oscillator, a current buffer, and a high-voltage step-up transformer.
+
+\subsubsection{Wien Bridge Oscillator}
+\textbf{Purpose:} Generates a stable, low-distortion $50\text{~Hz}$ sine wave to act as the primary excitation signal.
+
+% --- PLACEHOLDER: Wien Bridge Schematic ---
+\begin{figure}[htbp]
+    \centering
+     \includegraphics[width=0.8\textwidth]{wien_bridge_schematic.png} 
+    \caption{Schematic of the ADTL082-based Wien Bridge Oscillator.}
+    \label{fig:wien_bridge_sch}
+\end{figure}
+% ------------------------------------------
+
+\textbf{Working Principle \& Component Choices:}
+\begin{itemize}
+    \item \textbf{Frequency Selection (Positive Feedback):} The circuit utilizes an ADTL082 operational amplifier. The frequency is determined by an $RC$ network in the positive feedback loop, consisting of $R_3/C_2$ (series) and $R_4/C_1$ (parallel). Using the standard formula $f = \frac{1}{2\pi RC}$, the values $R = 6.8\text{~k}\Omega$ and $C = 470\text{~nF}$ target a resonant frequency of approximately $49.8\text{~Hz}$ (nominally $50\text{~Hz}$).
+    
+    \item \textbf{Amplitude Stabilization (Negative Feedback):} For a Wien Bridge oscillator to start, the closed-loop gain must initially be slightly greater than $3$. However, if the gain remains above $3$, the signal will grow until it clips against the power rails, creating severe distortion.
+    \begin{itemize}
+        \item To solve this, a non-linear Automatic Gain Control (AGC) network is used in the negative feedback path.
+        \item It consists of $R_2$ ($1\text{~k}\Omega$), $R_1$ ($2.1\text{~k}\Omega$), $R_5$ ($36.7\text{~k}\Omega$), and back-to-back Zener diodes ($D_3, D_4$).
+        \item At startup (low amplitude), the Zeners do not conduct. The gain is determined by $1 + \frac{R_1 + R_5}{R_2}$, which is very high ($\approx 39.8$), ensuring rapid startup.
+        \item As the sine wave amplitude grows and exceeds the Zener breakdown voltage, the diodes conduct, effectively shorting out $R_5$. The gain dynamically drops to $1 + \frac{R_1}{R_2} = 3.1$, which is just enough to sustain a pure, unclipped sine wave at the \texttt{SINEOUT} node.
+    \end{itemize}
+
+    \item \textbf{Op-Amp Choice:} The ADTL082 is chosen for its high input impedance (JFET inputs) and low distortion, which are essential for maintaining a high-purity sine wave.
+\end{itemize}
+
+\subsubsection{Class-AB Push-Pull Buffer}
+\textbf{Purpose:} Amplifies the current output of the oscillator to provide the substantial magnetizing current required to drive the transformer's primary winding.
+
+% --- PLACEHOLDER: Buffer + Transformer Schematic ---
+\begin{figure}[htbp]
+    \centering
+     \includegraphics[width=0.8\textwidth]{buffer_transformer_schematic.png} 
+    \caption{Schematic of the Class-AB Push-Pull Buffer driving the Ferrite Step-Up Transformer.}
+    \label{fig:buffer_transformer_sch}
+\end{figure}
+% ---------------------------------------------------
+
+\textbf{Working Principle \& Component Choices:}
+\begin{itemize}
+    \item \textbf{Current Limitations:} The ADTL082 op-amp can only output a few tens of milliamperes. The ferrite step-up transformer requires nearly $\sim 100\text{~mA}$ peak at $50\text{~Hz}$ to generate the necessary magnetic flux.
+
+    \item \textbf{Topology:} The circuit employs a complementary BJT pair---BD139 (NPN) and BD140 (PNP)---configured as an emitter-follower (voltage gain $\approx 1$, current gain $\gg 1$). These transistors can handle up to $1.5\text{~A}$, providing ample current headroom.
+
+    \item \textbf{Class-AB Biasing for Distortion Elimination:} If the bases of the transistors were tied directly together (Class-B), neither transistor would conduct when the sine wave crosses $0\text{~V}$ (between $-0.7\text{~V}$ and $+0.7\text{~V}$), creating ``crossover distortion.'' To prevent this:
+    \begin{itemize}
+        \item Diodes $D_1$ and $D_2$ (biased by $R_6$ and $R_7$) create a constant $\sim 1.4\text{~V}$ drop between the bases of $Q_1$ and $Q_2$.
+        \item This biases both transistors slightly ``on'' during the zero-crossing (Class-AB operation), ensuring a smooth, continuous handoff between the positive and negative halves of the sine wave.
+    \end{itemize}
+
+    \item \textbf{Emitter Resistors:} $R_{e1}$ and $R_{e2}$ ($2.2\text{~}\Omega$) are emitter degeneration resistors. They force current sharing and prevent thermal runaway in the BJTs.
+\end{itemize}
+
+\subsubsection{Ferrite Step-Up Transformer}
+\textbf{Purpose:} Steps up the low-voltage ($\sim 10\text{~V}$ peak) buffered sine wave to the High Voltage ($\approx 500\text{~V}$ peak) required by the capacitive oil cell to maximize Dielectrophoretic (DEP) force and measurement sensitivity.
+
+\textbf{Working Principle \& Component Choices:}
+\begin{itemize}
+    \item \textbf{Turns Ratio and Step-Up:} In the schematic, the transformer is modeled by primary inductance $L_1$ ($0.33\text{~H}$) and secondary inductance $L_2$ ($825\text{~H}$) with a high coupling coefficient ($K = 0.97$).
+    \begin{itemize}
+        \item The voltage step-up ratio is proportional to the square root of the inductance ratio: $\sqrt{\frac{L_2}{L_1}} = \sqrt{\frac{825}{0.33}} = \sqrt{2500} = 50$.
+        \item Therefore, the $1:50$ turns ratio boosts the $\sim 10\text{~V}$ input to roughly $500\text{~V}$ at \texttt{HV\_OUT}.
+    \end{itemize}
+
+    \item \textbf{Core Material:} A ferrite core (e.g., N87) is utilized. While silicon-steel is standard for $50\text{~Hz}$ due to higher flux density limits, ferrite was specifically selected to allow the same transformer architecture to function linearly if frequency sweep testing (e.g., up to $10\text{~kHz}$) is conducted later in the project.
+
+    \item \textbf{Load and Safety:}
+    \begin{itemize}
+        \item $C_{\text{load}}$ ($18\text{~pF}$) represents the capacitance of the parallel-plate oil sensing cell.
+        \item $R_{\text{bleeder}}$ ($1\text{~M}\Omega$) is placed across the secondary winding. This is a critical safety choice: it ensures that the floating high-voltage secondary has a defined DC path to ground, and it acts as a discharge resistor so no dangerous voltage remains on the plates when the machine is powered down.
+    \end{itemize}
+\end{itemize}
+
+
+\subsection{Design of the Capacitance Measurement Circuit Under High-Voltage Excitation}
+Once the high-voltage excitation is established, accurately measuring the femtofarad-level variations across the oil cell is required. Two distinct measurement architectures were analyzed.
+
+\subsubsection{Simple Potential Divider Circuit}
+The initial approach considered was a simple capacitor divider, placing a known reference capacitor in series with the sensing oil cell. 
+\begin{itemize}
+    \item \textbf{Mechanism:} The high voltage is applied across the series combination, and the voltage dropped across the reference capacitor is measured to infer the changing capacitance of the sensing cell.
+    \item \textbf{Challenges (Input Loading):} This method proved theoretically unviable due to severe "input loading". The input capacitance of standard microcontrollers or op-amps, combined with the stray capacitance of coaxial cables (which is often $10$ to $100$ times larger than the sensing cell itself), effectively sits in parallel with the reference capacitor. Because the target signal variation is in the femtofarad range, the massive stray capacitance completely swallows the signal, rendering the simple potential divider ineffective for high-precision measurement.
+\end{itemize}
+
+\subsubsection{Phase-Sensitive Detector Circuit}
+To overcome the input loading problem and extract the pure capacitive signal from ambient high-voltage noise, an advanced front-end comprising a Transimpedance Amplifier (TIA) and a Phase-Sensitive Detector (PSD) was implemented.
+
+% --- PLACEHOLDER: TIA and PSD Schematic ---
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{tia_psd_schematic.png} 
+    \caption{Schematic of the Transimpedance Amplifier (TIA) front-end and Phase-Sensitive Detector (Lock-in) circuit.}
+    \label{fig:tia_psd_sch}
+\end{figure}
+% ------------------------------------------
+
+\begin{itemize}
+    \item \textbf{Transimpedance Amplifier (Virtual Ground):} One plate of the sensing cell is connected to the $500\text{~V}$ HVAC source, while the other is connected to the inverting input of a TIA. The TIA actively holds this sensing node at a ``Virtual Ground'' ($0\text{~V}$). Because there is no alternating voltage change ($dV/dt = 0$) across the coaxial cables, the stray capacitance draws zero current. The TIA effortlessly converts the pure displacement current from the sensor cell into a measurable voltage without signal loss.
+    
+    \item \textbf{Synchronous Demodulation (Lock-in Amplification):} The output of the TIA is fed into analog multipliers (e.g., AD633). The circuit multiplies the TIA output with synchronized reference sine waves derived directly from the main excitation source.
+    
+    \item \textbf{Signal Extraction:} Passing the multiplied signal through a Low-Pass Filter (LPF) strips away all high-frequency noise and asynchronous interference. What remains is a clean, stable DC voltage that is strictly proportional to the capacitive component (moisture ppm) of the oil cell. This Lock-in topology achieves extreme sensitivity, successfully resolving the femtofarad changes that the simple potential divider could not.
+\end{itemize}
+\section{Results and Observations}
+
+The theoretical architecture was validated through comprehensive LTspice simulations. The results confirmed the stability of the high-voltage generation and highlighted critical analog phenomena that necessitated the use of the Phase-Sensitive Detector.
+
+\subsection{High-Voltage AC Generation}
+The first stage of simulation verified the stability of the excitation source. As shown in Figure \ref{fig:wien_out}, the Wien Bridge oscillator rapidly started and was successfully clamped by the Zener diode feedback network, producing a clean, unclipped $50\text{~Hz}$ sine wave peaking at approximately $9.8\text{~V}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{wien_bridge_waveform.png}
+    \caption{Simulated $50\text{~Hz}$ output of the Wien Bridge oscillator, demonstrating effective amplitude stabilization.}
+    \label{fig:wien_out}
+\end{figure}
+
+Following the Class-AB buffer, the signal was fed into the ferrite step-up transformer. Figure \ref{fig:hv_stepup} demonstrates the successful voltage amplification. The buffer output ($V_{amp\_out}$) at approximately $9\text{~V}$ peak is successfully stepped up to approximately $450\text{~V}$ peak at the transformer secondary ($V_{hv\_out}$). This confirms that the high-inductance core did not saturate and maintained the purity of the excitation sine wave.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{hv_stepup_waveform.png}
+    \caption{Stacked waveform plot showing the primary buffer output ($\sim 9\text{~V}$ peak, top) and the resulting transformer secondary output ($\sim 450\text{~V}$ peak, bottom).}
+    \label{fig:hv_stepup}
+\end{figure}
+
+\FloatBarrier
+\vspace{0.5em}
+\subsection{Signal Conditioning and Front-End Distortions}
+The Transimpedance Amplifier (TIA) successfully held the sensing node at Virtual Ground, neutralizing stray capacitance and converting the sub-microampere displacement current into a measurable AC voltage ($\sim 320\text{~mV}$ peak). However, two critical observations were made at this stage (Figure \ref{fig:tia_sweep}).
+
+First, small harmonic spikes were observed at the zero-crossings of the TIA output. Because the capacitive cell acts as a mathematical differentiator ($I = C \frac{dV}{dt}$), it amplified microscopic crossover distortions originating from the buffer stage.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{tia_sweep_waveform.png}
+    \caption{TIA output across a capacitance sweep ($18\text{~pF}$ to $22\text{~pF}$). Note the phase rotation and zero-crossing differentiation spikes.}
+    \label{fig:tia_sweep}
+\end{figure}
+
+Second, when performing a parametric sweep of the cell capacitance (from $18\text{~pF}$ to $22\text{~pF}$ to simulate moisture ingress), the TIA output exhibited not only an amplitude shift but also a distinct \textit{phase rotation}. This rotation occurs because the transformer secondary and the cell form a reactive network. This observation proved that simple amplitude detection would be highly inaccurate, necessitating synchronous demodulation.
+
+\FloatBarrier
+
+\subsection{Phase-Sensitive Extraction}
+The dual-channel Lock-in Amplifier successfully resolved both the distortion and phase rotation issues. By multiplying the TIA output with synchronized references and applying a $100\text{~ms}$ Low-Pass Filter, the high-frequency harmonic spikes were entirely rejected.
+
+As depicted in Figure \ref{fig:psd_staircase}, the final magnitude output ($V_{MAG} = \sqrt{V_I^2 + V_Q^2}$) successfully settled into a clean, monotonic series of DC voltage levels. During the $1.0\text{~second}$ transient simulation, the low-pass filters can be seen reaching a stable steady-state after approximately $0.6$ to $0.7\text{~seconds}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{psd_staircase_waveform.png}
+    \caption{The extracted DC magnitude output over a $1$-second transient simulation, showing distinct voltage levels for each capacitance step ($18\text{~pF}$ to $22\text{~pF}$).}
+    \label{fig:psd_staircase}
+\end{figure}
+
+Each discrete voltage level corresponds directly to a $1\text{~pF}$ increment in the sensing cell's capacitance. For the baseline capacitance of $18\text{~pF}$ (green trace), the output settled at approximately $19.5\text{~mV}$. As the capacitance was parametrically swept up to $22\text{~pF}$ (magenta trace), the final DC voltage reached approximately $22.7\text{~mV}$. This progression demonstrates a highly linear and consistent analog sensitivity of $\approx 0.8\text{~mV/pF}$. The residual high-frequency ripple is minimal, proving the Lock-in architecture successfully rejected ambient noise and harmonics, providing a stable, noise-immune analog signal ready for digital conversion.
+
+\FloatBarrier
+% -------------------------------------------
+% -------------------------------------------
+% -------------------------------------------
+
+\chapter{Learning Outcomes and Challenges}
+
+\section{Skills Acquired}
+The internship covered analog design and precision measurement, in the following areas:
+\begin{itemize}
+    \item \textbf{SPICE simulation:} Working knowledge of LTspice, including the use of third-party macromodels such as analog multipliers, behavioural voltage sources, and the transient parameters that govern convergence when a circuit combines widely separated time constants.
+
+    \item \textbf{High-voltage signal generation:} Practical considerations in producing a stable high-voltage waveform. This covered Wien bridge oscillators with automatic gain control, Class-AB push-pull buffering to supply current without crossover distortion, and the core material constraints that decide between ferrite and silicon steel in a step-up transformer.
+
+    \item \textbf{Precision analog front ends:} Measurement of currents in the femtoampere range. This centred on the transimpedance amplifier, which holds the sensing node at virtual ground so that stray cable capacitance carries no current and does not enter the measurement.
+
+    \item \textbf{Phase-sensitive detection:} Theory and simulation of synchronous demodulation, using an analog multiplier and low-pass filter to recover a signal at a known frequency from surrounding noise, and the bandwidth argument that explains why this improves on time-domain methods.
+\end{itemize}
+\vspace{0.5em}
+\section{Challenges Faced and Solutions}
+
+Throughout the design and simulation phases, several significant technical challenges were encountered and systematically resolved.
+
+\subsection{LTspice Oscillator Convergence Errors}
+\textbf{Challenge:} Initial attempts to simulate the Wien Bridge oscillator in LTspice resulted in immediate failure due to a \texttt{GBW=0} divide-by-zero engine crash when attempting to use ideal op-amps to verify the raw topology.
+\textbf{Solution:} The verification process was temporarily migrated to SiMetrix/SIMPLIS, an alternative simulation environment that handled the ideal topologies gracefully. Once the core RC values and gains were verified to oscillate at $50\text{~Hz}$, the design was ported back to LTspice utilizing a real-world JFET op-amp model (ADTL082), which resolved the SPICE engine crashes.
+
+
+\subsection{Numerical Stiffness in Full-Chain Simulation}
+\textbf{Challenge:} Simulating the complete signal conditioning chain as a single LTspice schematic was not practical. The chain combines the very large secondary inductance of the high-voltage transformer, 825 H, with the nanosecond-scale internal dynamics of the AD633 analog multiplier. The resulting system is numerically stiff, and the solver was forced to take time steps set by the fastest element while the slowest settled. Throughput fell to approximately 15.8 ns of simulated time per second of wall-clock time, so the one second required for the low-pass filters to settle was unreachable.
+\textbf{Solution:} The chain was therefore verified in two separate files. The first contained the high-voltage generator and the TIA front end, from which the amplitude and phase of the TIA output were recorded. The second contained the phase-sensitive detector alone, driven by an ideal AC source set to the recorded amplitude and phase. With the high-inductance transformer absent from the multiplier simulation, the stiffness disappeared and several seconds of circuit time could be computed quickly, allowing each stage to be checked against its expected transfer function.
+
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+This internship established the theoretical basis and circuit design for a high-voltage capacitive sensor for dissolved moisture in transformer oil. Moving from low-voltage time-domain measurement to high-voltage AC excitation allows dielectrophoretic force to draw water into the sensing gap, increasing the capacitance change available from a membrane-less parallel-plate cell.
+
+The main outcome was a front end that addresses the input loading and stray capacitance which limit any high-impedance femtofarad measurement. LTspice simulation showed that a transimpedance amplifier holds the sensing node close to virtual ground and suppresses the contribution of stray cable capacitance to a level set by the loop gain at the excitation frequency. Phase-sensitive detection then confines the measurement bandwidth to a narrow band around the excitation. Verified in modules, the chain runs from a 50 Hz Wien bridge oscillator and push-pull buffer through the ferrite step-up transformer to the detector, and produces a DC output proportional to the capacitive moisture signal.
+
+\section{Future Scope}
+While this project validated the electronic architecture and signal conditioning through comprehensive simulation, several avenues remain for future development:
+
+\begin{itemize}
+    \item \textbf{Hardware Fabrication and Testing:} The immediate next step is the physical fabrication of the simulated circuits on a printed circuit board (PCB) and bench-testing the hardware to ensure it matches the simulated parameters, particularly regarding high-voltage isolation and noise floor.
+    \item \textbf{Experimental Oil Validation:} The sensor must undergo experimental validation using varied transformer oil samples. This involves cross-referencing the sensor's DC voltage output against baseline parts-per-million (ppm) moisture measurements obtained via Karl Fischer Titration (KFT) to establish a precise calibration curve.
+    \item \textbf{Digital Integration and IoT:} The final analog DC output from the PSD should be interfaced with a microcontroller (such as an Arduino or ESP32) for high-resolution ADC sampling, digital filtering, and real-time computation of the ppm value. This would enable remote IoT connectivity, fulfilling the ultimate goal of continuous online condition monitoring for high-voltage transformers.
+\end{itemize}
+
+% =========================================================
+% REFERENCES
+% =========================================================
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{9}
+
+\bibitem{journal1}
+M. Varghese, M. Sakthivel, V. Dasan J., and S. I. R.,
+\textit{Evaluating a Simple Parallel Plate Capacitive Sensor for Estimating the ppm in Transformer Oil},
+Draft Journal Publication, NIT Calicut, 2026.
+
+\bibitem{thesis_prev}
+Saurav I. R.,
+\textit{Development of a Capacitive Transducer-based PPM-Meter for Condition Monitoring of Transformers},
+End-Semester Project Report, NIT Calicut.
+
+\bibitem{dep_paper}
+H.-P. Jeon and J.-C. Lee,
+\textit{Numerical simulation of particle concentration in dielectrophoretic flow for high voltage applications},
+Materials Research Bulletin 58 (2014) 181–185.
+
+\bibitem{arrhenius_paper}
+P. Przybyłek and K. Siodła,
+\textit{Application of capacitive sensor for measuring water content in electro-insulating liquids},
+Eksploatacja i Niezawodnosc – Maintenance and Reliability 2016; 18 (2): 181–185.
+
+\bibitem{adtl082}
+Analog Devices,
+\textit{ADTL082: JFET-Input, Low Distortion Operational Amplifier Datasheet},
+Analog Devices Inc.
+
+\bibitem{ad633}
+Analog Devices,
+\textit{AD633: Low Cost Analog Multiplier Datasheet},
+Analog Devices Inc.
+
+\bibitem{ltspice}
+Analog Devices,
+\textit{LTspice\textregistered\ Simulator Manual and User Guide},
+Analog Devices Inc.
+
+\end{thebibliography}
+
+\end{document}

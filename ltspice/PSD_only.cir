@@ -1,0 +1,49 @@
+* PSD standalone validation
+* Drives the AD633 lock-in with a characterized stand-in for TIA_OUT
+* (TIA already verified in full chain: ~0.28Vpk, 50Hz).
+* Removes the stiff 825H transformer so the AD633 converges fast.
+
+.include AD633.sub
+
+* ---- Supplies ----
+V_vcc VCC 0 15
+V_vee VEE 0 -15
+
+* ---- TIA_OUT stand-in: amplitude proportional to cell capacitance ----
+* At Cx=18p -> 0.28Vpk, scales linearly with Cx (mimics the measured sensitivity)
+.param A0=0.28 C0=18p
+V_tia TIA_OUT 0 SINE(0 {A0*Cx/C0} 50)
+
+* ---- Quadrature references (~1Vpk) ----
+* RC all-pass already validated in full chain (5ms/90deg offset), so use
+* ideal quadrature here to keep the standalone fast and clean.
+V_r0  ref_0  0 SINE(0 1 50)
+V_r90 ref_90 0 SINE(0 1 50 0 0 90)
+
+* ---- AD633 multipliers  (pin order: X1 X2 Y1 Y2 VNEG Z W VPOS) ----
+X_I TIA_OUT 0 ref_0  0 VEE 0 I_raw VCC AD633
+X_Q TIA_OUT 0 ref_90 0 VEE 0 Q_raw VCC AD633
+
+* ---- Low-pass filters (tau=100ms, fcut~1.6Hz) ----
+R_lpf1 I_raw V_I 100k
+C_lpf1 V_I 0 1u
+R_lpf2 Q_raw V_Q 100k
+C_lpf2 V_Q 0 1u
+
+* ---- Output DC gain stage (x400) -- drives the ADC ----
+* In hardware these are two real op-amp non-inverting amps (Rf/Rg+1).
+* Here ideal VCVS -- it is just DC scaling, no signal-path multiplication.
+* NOTE: gain also amplifies the AD633 ~5mV offset, so the real system
+* measures RELATIVE to a dry-oil baseline (subtracted in firmware).
+E_gi V_I_adc 0 V_I 0 400
+E_gq V_Q_adc 0 V_Q 0 400
+
+* ---- Magnitude readout (SIM VISUALIZATION ONLY) ----
+* In hardware the Arduino digitizes V_I_adc / V_Q_adc and computes
+* sqrt(I^2+Q^2) and Q/I (Tan delta) in firmware -- no analog sqrt is built.
+B_mag V_MAG 0 V=sqrt(V(V_I_adc)*V(V_I_adc)+V(V_Q_adc)*V(V_Q_adc))
+
+* ---- Sweep cell capacitance, run 1s for LPF to settle ----
+.step param Cx 18p 22p 1p
+.tran 0 1 0 50u
+.end
